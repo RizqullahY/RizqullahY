@@ -1,9 +1,14 @@
 name: Waka Readme
+
 on:
   workflow_dispatch:
   schedule:
-    # Runs every 2 hours
-    - cron: "0 0 * * *"
+    # Jalan 2 kali sehari (00:00 UTC dan 12:00 UTC)
+    - cron: "0 0,12 * * *"
+
+permissions:
+  contents: write
+
 jobs:
   update-readme:
     name: Update this repo's README
@@ -15,4 +20,4 @@ jobs:
           TIME_RANGE: all_time
           SHOW_TIME: true
           SHOW_TOTAL: true
-          BLOCKS: ⣀⣄⣤⣦⣶⣷⣿
+          BLOCKS: "⣀⣄⣤⣦⣶⣷⣿"
